@@ -1,0 +1,97 @@
+# palletbishop .gitignore
+# last touched: some ungodly hour, Kenji keeps asking why fax_inbox shows up in his git status
+# don't touch the fax_inbox section. just don't.
+
+# --- secrets / env / keys ---
+.env
+.env.*
+.env.local
+*.secret
+secrets/
+secrets.yml
+secrets.yaml
+config/credentials.json
+config/api_keys.json
+
+# local cert dumps — CR-2291 was a whole thing, never again
+certs/local/
+*.pem.bak
+*.cer.tmp
+heat_treatment_certs/unsigned/
+ht_cert_staging/
+fumigation_logs/local/
+
+# the fax inbox. i know. i KNOW.
+# TODO: ask Dmitri if we can just kill the fax integration entirely (blocked since March 14)
+fax_inbox/
+/fax_inbox/
+**/fax_inbox/**
+fax_archive/
+*.fax
+*.tif.fax
+inbox_dump/
+
+# build artifacts
+dist/
+build/
+*.pyc
+__pycache__/
+*.class
+*.o
+*.out
+node_modules/
+.next/
+.nuxt/
+target/
+
+# IDE / editor junk
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# logs — нет, логи в репо не нужны
+logs/
+*.log
+*.log.*
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# test output / coverage
+coverage/
+.coverage
+htmlcov/
+*.lcov
+.nyc_output/
+test_output/
+junit*.xml
+
+# customs doc staging — JIRA-8827 still open btw
+customs_staging/
+doc_queue/local/
+bol_drafts/
+phytosanitary_tmp/
+
+# database / local state
+*.sqlite
+*.sqlite3
+*.db
+*.db-shm
+*.db-wal
+data/local/
+migrations/local/
+
+# misc crap I keep generating by accident
+*.bak
+*.tmp
+*.orig
+scratch/
+wip/
+old/
+_old/
+dump*/
